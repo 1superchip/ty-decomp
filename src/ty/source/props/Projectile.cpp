@@ -38,18 +38,16 @@ void Projectile::Message(MKMessage* pMsg) {
 void Projectile::Update(void) {
     unk6C++;
     
-    if (mState != PROJECTILE_STATE_2) {
-        return;
-    }
-
-    if (unk70 > 1 && gb.pDialogPlayer == NULL) {
-        unk70--;
-        unk5C = *GetPos();
-        AddSpin();
-        UpdatePhysics();
-        CheckForHit();
-    } else {
-        EndLife();
+    if (mState == PROJECTILE_STATE_2) {
+        if (unk70 > 1 && gb.pDialogPlayer == NULL) {
+            unk70--;
+            unk5C = *GetPos();
+            AddSpin();
+            UpdatePhysics();
+            CheckForHit();
+        } else {
+            EndLife();
+        }
     }
 }
 
@@ -74,6 +72,9 @@ void Projectile::AddSpin(void) {
 
 void Projectile::CheckForHit(void) {
     Vector* pPos = pModel->matrices[0].Row3();
+
+    CollisionResult cr;
+
     Vector tyMid = ty.pos;
     tyMid.y += 50.0f;
 
@@ -86,29 +87,23 @@ void Projectile::CheckForHit(void) {
         } else if (!ty.mFsm.KnockBackState() && !ty.mFsm.BiteState()) {
             KnockBackTy();
         }
+    } else {
+        if (Collision_RayCollide(&unk5C, pPos, &cr, COLLISION_MODE_ALL, ID_WATER_BLUE)) {
+            // if a collision occured, resolve the hit
+            if (ResolveHit()) {
+                *pPos = unk5C;
 
-        return;
-    }
+                Vector Vn = cr.normal;
+                Vn.Scale(cr.normal.Dot(&mPosDiff));
 
-    CollisionResult cr;
-    if (Collision_RayCollide(&unk5C, pPos, &cr, COLLISION_MODE_ALL, ID_WATER_BLUE)) {
-        // if a collision occured, resolve the hit
-        if (ResolveHit()) {
-            *pPos = unk5C;
+                mPosDiff.Subtract(&Vn);
+                Vn.Scale(0.7f);
+                mPosDiff.Subtract(&Vn);
 
-            float dot = cr.normal.Dot(&mPosDiff);
-
-            Vector Vn = cr.normal;
-            Vn.Scale(cr.normal.Dot(&mPosDiff));
-
-            mPosDiff.Subtract(&Vn);
-            Vn.Scale(0.7f);
-            mPosDiff.Subtract(&Vn);
-
-            SoundBank_Play(GetDesc()->groundHitSound, pPos, 0);
+                SoundBank_Play(GetDesc()->groundHitSound, pPos, 0);
+            }
         }
     }
-
 }
 
 void Projectile::DamageTy(void) {
@@ -153,11 +148,12 @@ bool Projectile::CheckShotPossible(Vector* pVec, Vector* pVec1) {
     float horizDist = sqrtf(Dist2D(pVec, pVec1));
     float distY;
     float time;
+    float f29;
     float a;
     
     distY = pVec1->y - pVec->y;
     time = horizDist / GetDesc()->unk88;
-    float f29 = 1.0f / time;
+    f29 = 1.0f / time;
 
     a = -GetDesc()->unk98;
 
@@ -166,30 +162,31 @@ bool Projectile::CheckShotPossible(Vector* pVec, Vector* pVec1) {
     mPosDiff.y = Kin_GetInitialVelocity(&distY, NULL, &time, &a);
 
     if (mPosDiff.y > GetDesc()->unk88) {
-        float f4 = Sqr<float>(GetDesc()->unk88) + ((a * 2.0f) * distY);
+        float f4 = Sqr<float>(GetDesc()->unk88) + ((2.0f * a) * distY);
         if (f4 < 0.0f) {
             return false;
         }
 
-        float f30 = sqrtf(f4);
+        f4 = sqrtf(f4);
 
-        float f1 = Min<float>(
-            (f30 - GetDesc()->unk88) / a, 
-            (-GetDesc()->unk88 - f30) / a
+        time = Min<float>(
+            (-GetDesc()->unk88 + f4) / a, 
+            (-GetDesc()->unk88 - f4) / a
         );
 
-        time = f1;
-        f29 = 1.0f / f1;
+        f29 = 1.0f / time;
+        float temp = horizDist * f29;
 
-        if (horizDist * f29 > GetDesc()->unk88 || time < 0.0f) {
-            float f1 = Max<float>(
-                (f30 - GetDesc()->unk88) / a,
-                (-GetDesc()->unk88 - f30) / a
+        if (temp > GetDesc()->unk88 || time < 0.0f) {
+            time = Max<float>(
+                (-GetDesc()->unk88 + f4) / a,
+                (-GetDesc()->unk88 - f4) / a
             );
 
-            time = f1;
-            f29 = 1.0f / f1;
-            if (horizDist * f29 > GetDesc()->unk88 || time < 0.0f) {
+            f29 = 1.0f / time;
+            temp = horizDist * f29;
+
+            if (temp > GetDesc()->unk88 || time < 0.0f) {
                 return false;
             }
         }
