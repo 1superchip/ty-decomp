@@ -17,7 +17,8 @@ struct KenOath : Friend {
     void IdleInit(void);
     void Idle(void);
 
-    int randTimer;
+    // Time until next idle animation
+    int mNextIdleAnimTimer;
 };
 
 #endif // KENOATH_H

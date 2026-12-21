@@ -68,21 +68,21 @@ void KenOath::Message(MKMessage* pMsg) {
 
 void KenOath::IdleInit(void) {
     mAnimScript.SetAnim(kenOathAnims[0]);
-    randTimer = (4.0f * gDisplay.fps) + (RandomI(&gb.mRandSeed) % (int)(gDisplay.fps * 2.0f));
+    mNextIdleAnimTimer = (4.0f * gDisplay.fps) + (RandomI(&gb.mRandSeed) % (int)(gDisplay.fps * 2.0f));
 }
 
 void KenOath::Idle(void) {
-    randTimer--;
+    mNextIdleAnimTimer--;
 
     if (mAnimScript.Condition()) {
         mAnimScript.SetAnim(kenOathAnims[0]);
-    } else if (randTimer <= 0) {
+    } else if (mNextIdleAnimTimer <= 0) {
         // Select random animation from anims[1-5]
         mAnimScript.TweenAnim(
             kenOathAnims[(RandomI(&gb.mRandSeed) % (ARRAY_SIZE(kenOathAnims) - 1)) + 1],
             5
         );
 
-        randTimer = (4.0f * gDisplay.fps) + (RandomI(&gb.mRandSeed) % (int)(gDisplay.fps * 2.0f));
+        mNextIdleAnimTimer = (4.0f * gDisplay.fps) + (RandomI(&gb.mRandSeed) % (int)(gDisplay.fps * 2.0f));
     }
 }
