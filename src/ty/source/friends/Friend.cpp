@@ -121,7 +121,7 @@ void Friend::Message(MKMessage* pMsg) {
                 }
 
                 if (unk100 == -1 || Sound_IsVoicePlaying(unk100) == 0) {
-                    unk100 = SoundBank_Play(GetDesc()->unkD4, NULL, 0);
+                    unk100 = SoundBank_Play(GetDesc()->boomerangHitSound, NULL, 0);
                 }
                 
                 if (pBoomerangMsg->pBoomerang->mRangType == BR_Zappyrang) {
@@ -163,7 +163,7 @@ void Friend::Message(MKMessage* pMsg) {
 void FriendDescriptor::Init(ModuleInfoBase* pMod, char* pMdlName, char* pDescrName,
     int _searchMask, int _flags) {
     GameObjDesc::Init(pMod, pMdlName, pDescrName, _searchMask, _flags);
-    unkD4 = 0;
+    boomerangHitSound = 0;
 }
 
 void FriendDescriptor::Load(KromeIni* pIni) {
@@ -239,7 +239,7 @@ void Friend::Update(void) {
     }
 
     PreUpdate();
-    mStateManager.UnkFunc(this, false);
+    mStateManager.Update(this, false);
     PostUpdate();
     
     // If the flash timer isn't 0, decrement it and

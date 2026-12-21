@@ -13,6 +13,7 @@
 #define In_WaterVolume 0x40000000
 
 // Search Mask Flags
+#define GOID_Friend 0x20
 #define GOID_Platform 0x40
 
 struct GameObject;

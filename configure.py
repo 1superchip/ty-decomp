@@ -385,7 +385,7 @@ config.libs = [
             Object(NonMatching, "ty/source/friends/farlapp.cpp"),
             Object(Matching, "ty/source/friends/Friend.cpp"),
             Object(NonMatching, "ty/source/friends/julius.cpp"),
-            Object(NonMatching, "ty/source/friends/KenOath.cpp"),
+            Object(Matching, "ty/source/friends/KenOath.cpp"),
             Object(NonMatching, "ty/source/friends/Lenny.cpp"),
             Object(NonMatching, "ty/source/friends/maurie.cpp"),
             Object(NonMatching, "ty/source/friends/shazza.cpp"),
