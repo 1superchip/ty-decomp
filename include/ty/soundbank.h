@@ -200,6 +200,9 @@ enum SoundID {
     SFX_CheckPointAppear = 0x96,
 
     SFX_OpalCollect = 0xB7,
+
+    SFX_KenOathHit = 0xFD,
+
     SFX_TyDiveBiteHitGround = 0x10C,
     SFX_TyWaterSlideJump = 0x127,
 

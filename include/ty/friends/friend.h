@@ -3,7 +3,7 @@
 
 #include "ty/props/Platform.h"
 #include "common/MKAnimScript.h"
-#include "ty/ImmediateFSM.h"
+#include "ty/StateMachine.h"
 
 // Friend State Flags
 #define FSF_Active      (1)
@@ -19,7 +19,7 @@ void Friend_LoadResources(KromeIni* pIni);
 struct FriendDescriptor : GameObjDesc {
     MKAnimScript mAnimScript;
     LODDescriptor mLodDesc;
-    int unkD4;
+    int boomerangHitSound; // Sound played when hit by boomerang
 
     virtual void Init(ModuleInfoBase* pMod, char* pMdlName,
         char* pDescrName, int _searchMask, int _flags);
@@ -38,7 +38,7 @@ struct Friend : GameObject {
     float mTyDistSq;
     uint mFlags; // Current flags (in use flags)
     uint mDefFlags; // Default flags
-    ImmediateFSM<Friend> mStateManager;
+    StateMachine<Friend> mStateManager;
     TyCollisionInfo mCollisionInfo;
     MKAnimScript mAnimScript;
     LODManager mLodManager;
@@ -82,7 +82,7 @@ struct Friend : GameObject {
     }
 
     inline int GetState(void) {
-        return mStateManager.prevState;
+        return mStateManager.currentState;
     }
 
     inline FriendDescriptor* GetDesc(void) {
