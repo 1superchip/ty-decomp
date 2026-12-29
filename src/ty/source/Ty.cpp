@@ -831,7 +831,7 @@ void Ty::Hurt(HurtType hurtType, DDADamageCause damageCause, bool, Vector* pVec,
         switch (hurtType) {
             case HURT_TYPE_0:
             case HURT_TYPE_3:
-            case HURT_TYPE_6:
+            case HURT_TYPE_DROWNING:
                 flinch = (flinch + 1) % ARRAY_SIZE(flinchAnims);
                 if (unk4EC.Condition()) {
                     StartAnimation(&unk4EC, flinchAnims[flinch], 0, false);
@@ -1842,7 +1842,7 @@ void Ty::Message(MKMessage* pMsg) {
 }
 
 void Ty::ResetDrownTimer(void) {
-    unk828 = gb.logicGameCount + (int)((gDisplay.fps * 180.0f) / tyHealth.GetHealthFieldUnk4());
+    unk828 = gb.logicGameCount + (int)((gDisplay.fps * 180.0f) / tyHealth.GetHpPerSymbol());
 }
 
 void Ty::WaterMediumInit(void) {
@@ -1880,7 +1880,7 @@ void Ty::UnderWaterMediumInit(void) {
 
     mBoomerangManager.SetAnims(&underWaterAnims);
 
-    tyHealth.SetType(HEALTH_TYPE_1);
+    tyHealth.SetType(HEALTH_TYPE_AIR);
 
     SoundBank_PlayExclusiveAmbientSound(false);
 
@@ -1895,7 +1895,7 @@ void Ty::UnderWaterMediumInit(void) {
 
 void Ty::UnderWaterMediumUpdate(void) {
     if (gb.logicGameCount >= unk828) {
-        ty.Hurt(HURT_TYPE_6, DDA_DAMAGE_3, false, NULL, 15.0f);
+        ty.Hurt(HURT_TYPE_DROWNING, DDA_DAMAGE_3, false, NULL, 15.0f);
         ResetDrownTimer();
     }
 }

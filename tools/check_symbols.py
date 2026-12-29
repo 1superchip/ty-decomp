@@ -38,13 +38,13 @@ NM = os.environ.get("NM", os.path.join(BINUTILS_PATH, "powerpc-eabi-nm.exe"))
 READELF = os.environ.get("READELF", os.path.join(BINUTILS_PATH, "powerpc-eabi-readelf.exe"))
 
 if not os.path.exists(ORIG_ELF_SYMBOLS):
-    print(f"Cannot check_symbols! {ORIG_ELF_SYMBOLS} does not exist.")
+    print(f"Cannot check_symbols! ORIG_ELF_SYMBOLS does not exist: \"{ORIG_ELF_SYMBOLS}\".")
     exit(1)
 
 # Use a custom readelf.py in order to get all characters in a symbol (limits in order to match readelf)
 CUSTOM_READELF_PY_PATH = ""
 if not os.path.exists(CUSTOM_READELF_PY_PATH):
-    print(f"Cannot check_symbols! {CUSTOM_READELF_PY_PATH} does not exist.")
+    print(f"Cannot check_symbols! CUSTOM_READELF_PY_PATH does not exist: \"{CUSTOM_READELF_PY_PATH}\".")
     exit(1)
 
 HANDLE_ANON_STATIC_NAMES = True

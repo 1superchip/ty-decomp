@@ -592,7 +592,7 @@ config.libs = [
             Object(NonMatching, "ty/source/TyAnimTables.cpp"),
             Object(Matching, "ty/source/TyAttributes.cpp"),
             Object(NonMatching, "ty/source/TyCollisions.cpp"),
-            Object(NonMatching, "ty/source/TyHealth.cpp"),
+            Object(Matching, "ty/source/TyHealth.cpp"),
             Object(NonMatching, "ty/source/TyMemCard.cpp"),
             Object(NonMatching, "ty/source/TyMemCardQuery.cpp"),
             Object(NonMatching, "ty/source/underWaterEffects.cpp"),
