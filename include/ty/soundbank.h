@@ -185,6 +185,10 @@ enum SoundID {
     SFX_TyCollectEgg = 0x1F,
     SFX_TyCollectCog = 0x20,
 
+    SFX_TyAirMeterGain      = 0x21,
+    SFX_TyAirMeterLose      = 0x22,
+    SFX_TyAirMeterEmptyLP   = 0x23,
+
     SFX_TyBounce = 0x24,
     SFX_TyLedgeGrab = 0x26,
     SFX_TyLedgePullUp = 0x27,
@@ -204,10 +208,12 @@ enum SoundID {
     SFX_KenOathHit = 0xFD,
 
     SFX_TyDiveBiteHitGround = 0x10C,
+    SFX_TyRegainHealth = 0x10F,
+
     SFX_TyWaterSlideJump = 0x127,
 
     SFX_TyBiteObject = 0x12B,
-    
+
     SFX_TySkid = 0x12C,
 
     SFX_TyRangStdHit = 0x171,
@@ -247,7 +253,7 @@ enum SoundID {
     SFX_TyRangInfraHit      = 0x190,
 
     SFX_191 = 0x191,
-    
+
     SFX_TyRangZappyThrow    = 0x192,
     SFX_TyRangZappyCatch    = 0x193,
     SFX_TyRangZappyDeflect  = 0x194,
@@ -284,7 +290,7 @@ enum SoundID {
     SFX_WaterTroughShatter  = 0x25E,
     SFX_FlameLogShatter     = 0x260,
     SFX_IceWallShatter      = 0x261,
-    
+
     SFX_TyRangChronoHit = 0x268,
 
     SFX_Max = 0x269

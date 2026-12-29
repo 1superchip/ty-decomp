@@ -8,7 +8,7 @@
 
 enum TyHealthType {
     HEALTH_TYPE_0 = 0,
-    HEALTH_TYPE_1 = 1,
+    HEALTH_TYPE_AIR = 1, // Air health for underwater
     HEALTH_TYPE_2 = 2,
 };
 
@@ -19,42 +19,52 @@ enum HurtType {
     HURT_TYPE_3 = 3,
     HURT_TYPE_4 = 4,
     HURT_TYPE_5 = 5,
-    HURT_TYPE_6 = 6
+    HURT_TYPE_DROWNING = 6 // Underwater air loss
 };
 
 struct HealthInfo {
     int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    int unk14; // sound id
-    int unk18; // sound id
-    char* unk1C;
-    Material* unk20;
+    int hpPerSymbol;
+    int numSymbols;
+    int totalHp;
+    int healthGainSound;
+    int healthLoseSound;
+    int lowHealthSoundId; // Played when health is at 1 (almost empty) on a loop
+    char* pMaterialName;
+    Material* pMaterial;
 };
 
 struct TyHealth {
     TyHealthType mType;
     int unk4;
+    // Bubbles created on health image when health is lost underwater
     StructList<Blitter_Image> bubbleList;
     Material* pMaterial;
-    int unk18; // sound id
-    char unk1C;
-    float unk20;
+    int activeLoseSound;
+    bool bFadingIn;
+    float alpha;
 
     void Init(TyHealthType);
     void Deinit(void);
     bool Hurt(HurtType);
     void Gain(int);
     void SetType(TyHealthType);
-    void SetNumSymbols(int);
+    void SetNumSymbols(int numSymbols);
     void DrawLooseFX(Vector);
     void DrawHudElement(Vector);
+    void DoGainFX(void);
     void DoLoseFX(void);
 
-    float GetHealthFieldUnk4(void) {
-        return heathInfo[mType].unk4;
+    float GetHpPerSymbol(void) {
+        return heathInfo[mType].hpPerSymbol;
+    }
+
+    int GetTotalHP(void) {
+        return heathInfo[mType].totalHp;
+    }
+
+    void SetFullHealth(void) {
+        Gain(heathInfo[mType].hpPerSymbol * heathInfo[mType].numSymbols);
     }
 
     static HealthInfo heathInfo[];

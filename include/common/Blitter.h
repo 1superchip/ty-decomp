@@ -110,4 +110,34 @@ struct Blitter_TriFan {
     void Draw2D(int, float);
 };
 
+// increments in 22.5 degrees (360 / 16). 16 parts
+inline void CreateTriFan(Blitter_TriFan* pFan, float segment, float scale, Vector pos, float color) {
+    float angle = ((3.0f * PI) / 2.0f) - (((2.0f * PI) * segment) / 16.0f);
+    float cos = _table_cosf(angle);
+    float sin = _table_sinf(angle);
+
+    pFan->color.Set(color, color, color, color);
+    pFan->pos.Set((cos * scale) + pos.x, (sin * scale) + pos.y, 0.0f, 1.0f);
+
+    pFan->uv.x = 0.5f * (cos + 1.0f);
+    pFan->uv.y = 0.5f * (sin + 1.0f);
+}
+
+inline void UpdateImagePos(Blitter_Image* pImage, Vector change) {
+    pImage->startX += change.x;
+    pImage->endX += change.x;
+    pImage->startY += change.y;
+    pImage->endY += change.y;
+}
+
+inline float GetImageXSize(Blitter_Image* pImage) {
+    return pImage->endX - pImage->startX;
+}
+
+inline bool Blitter_Image_Update40(Blitter_Image* pImage, float delta) {
+    float cap = Max<float>(0.0f, pImage->unk40[0] - delta);
+    pImage->unk40[0] = pImage->unk40[1] = pImage->unk40[2] = pImage->unk40[3] = cap;
+    return pImage->unk40[0] > 0.0f;
+}
+
 #endif // COMMON_BLITTER
