@@ -7,8 +7,6 @@ void Hud_ShowLives(void);
 
 extern "C" int Sound_IsVoicePlaying(int);
 
-static Blitter_TriFan meterFan[18];
-
 HealthInfo TyHealth::heathInfo[] = {
     {
         2, 
@@ -41,6 +39,8 @@ HealthInfo TyHealth::heathInfo[] = {
         "paw_health", NULL
     }
 };
+
+static Blitter_TriFan meterFan[18];
 
 void TyHealth::Init(TyHealthType type) {
     pMaterial = Material::Create("fx_002a");

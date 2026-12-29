@@ -39,8 +39,6 @@ static char IdleThreadStack[IDLE_THREAD_STACK_SIZE];
 OSThread* pMainThread;
 int resetState = 0;
 
-static PtrListDL<ZCheckRequest> zCheckRequests;
-
 MKDefaults gMKDefaults = {
     {0}, // padding 0x0
     true, // unk7
@@ -75,6 +73,8 @@ MKDefaults gMKDefaults = {
     5, // grassPtrListDLCount
     0, // unk7C
 };
+
+static PtrListDL<ZCheckRequest> zCheckRequests;
 
 Display gDisplay = {
     2, // region
